@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Product and operator guide for Black Star Hydra 360 Pro Audit: audit modes, analysis tools, repair workflow, reporting, and safety controls.">
+  <title>Black Star Hydra 360 Pro Audit — Product Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e7edf7;
+      --muted: #9aa8bd;
+      --faint: #718099;
+      --night: #080b12;
+      --panel: #101725;
+      --panel-2: #141f30;
+      --line: #26354b;
+      --blue: #66b9ff;
+      --cyan: #62e0dc;
+      --violet: #a68aff;
+      --amber: #ffbf69;
+      --green: #60d9a1;
+      --red: #ff7180;
+      --paper: #f3f6fb;
+      --paper-ink: #172235;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+      --radius: 22px;
+      --content: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(37, 94, 152, .18), transparent 34rem),
+        radial-gradient(ellipse at 92% 18%, rgba(69, 48, 132, .15), transparent 33rem),
+        var(--night);
+      font: 15px/1.65 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: .005em;
+    }
+
+    a { color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: -60px;
+      left: 16px;
+      padding: 10px 14px;
+      color: #06121c;
+      background: var(--cyan);
+      border-radius: 8px;
+    }
+
+    .skip-link:focus { top: 12px; }
+
+    .topbar {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(111, 143, 185, .19);
+      background: rgba(8, 11, 18, .88);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      width: min(var(--content), calc(100% - 48px));
+      min-height: 72px;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      color: #07121d;
+      background: linear-gradient(145deg, var(--cyan), var(--blue));
+      border-radius: 11px;
+      box-shadow: 0 0 26px rgba(98, 224, 220, .24);
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .brand-name {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--faint);
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .topnav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+
+    .topnav a:hover, .topnav a:focus-visible { color: var(--cyan); }
+
+    .print-button {
+      display: inline-flex;
+      min-height: 40px;
+      padding: 0 15px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: #06121b;
+      background: linear-gradient(135deg, var(--cyan), #86d9ff);
+      border: 0;
+      border-radius: 999px;
+      box-shadow: 0 8px 26px rgba(83, 200, 219, .18);
+      cursor: pointer;
+      font: 700 12px "Segoe UI", Arial, sans-serif;
+      white-space: nowrap;
+    }
+
+    .print-button:hover { filter: brightness(1.08); }
+    .print-button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+    .wrap {
+      width: min(var(--content), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 550px;
+      margin: 34px auto 42px;
+      padding: clamp(36px, 7vw, 78px);
+      overflow: hidden;
+      align-items: center;
+      grid-template-columns: minmax(0, 1.3fr) minmax(250px, .7fr);
+      gap: 24px;
+      background:
+        radial-gradient(circle at 78% 39%, rgba(64, 169, 210, .19), transparent 19rem),
+        linear-gradient(128deg, #121d2e 0%, #0c1523 52%, #12132a 100%);
+      border: 1px solid rgba(111, 168, 205, .26);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before, .hero::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+      border: 1px solid rgba(94, 190, 218, .11);
+      border-radius: 50%;
+    }
+
+    .hero::before { width: 500px; height: 500px; top: -290px; right: -80px; }
+    .hero::after { width: 710px; height: 710px; top: -395px; right: -185px; }
+
+    .hero-copy { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 22px;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 23px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 22px;
+      color: #f1f6ff;
+      font-size: clamp(43px, 6vw, 76px);
+      font-weight: 760;
+      letter-spacing: -.055em;
+      line-height: .99;
+    }
+
+    h1 span {
+      display: block;
+      color: transparent;
+      background: linear-gradient(90deg, #75dfe1 4%, #73bfff 54%, #b59aff);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-lede {
+      max-width: 610px;
+      margin-bottom: 27px;
+      color: #b7c5d9;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      color: #c5d4e7;
+      background: rgba(255, 255, 255, .045);
+      border: 1px solid rgba(150, 182, 214, .18);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .05em;
+    }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 330px;
+      place-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      border: 1px solid rgba(110, 211, 227, .22);
+      border-radius: 50%;
+      transform: rotate(-24deg) scaleY(.66);
+    }
+
+    .orbit.orbit-two {
+      width: 330px;
+      height: 330px;
+      border-color: rgba(153, 133, 255, .2);
+      transform: rotate(38deg) scaleY(.64);
+    }
+
+    .orbit.orbit-three {
+      width: 200px;
+      height: 200px;
+      border-color: rgba(114, 187, 255, .33);
+      transform: rotate(65deg) scaleY(.72);
+    }
+
+    .star-core {
+      position: relative;
+      display: grid;
+      width: 136px;
+      height: 136px;
+      place-items: center;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(103, 226, 221, .33), transparent 48%),
+        linear-gradient(145deg, #1d3851, #14172e 80%);
+      border: 1px solid rgba(125, 221, 225, .55);
+      border-radius: 38px;
+      box-shadow: 0 0 90px rgba(80, 188, 219, .22), inset 0 0 35px rgba(98, 224, 220, .12);
+      color: var(--cyan);
+      font-size: 62px;
+      transform: rotate(45deg);
+    }
+
+    .star-core span { transform: rotate(-45deg); }
+
+    .orb-dot {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 18px currentColor;
+    }
+
+    .orb-dot.d1 { top: 31px; right: 72px; color: var(--cyan); }
+    .orb-dot.d2 { bottom: 62px; left: 40px; color: var(--violet); background: var(--violet); }
+    .orb-dot.d3 { top: 89px; left: 48px; color: var(--amber); background: var(--amber); }
+
+    .hero-caption {
+      position: absolute;
+      right: 0;
+      bottom: 5px;
+      left: 0;
+      color: var(--faint);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .hero-meta {
+      display: flex;
+      margin-top: 30px;
+      align-items: center;
+      gap: 14px;
+      color: var(--faint);
+      font-size: 11px;
+    }
+
+    .hero-meta strong { color: var(--muted); font-weight: 650; }
+    .meta-dot { color: var(--blue); }
+
+    .stat-strip {
+      display: grid;
+      margin: -4px 0 66px;
+      grid-template-columns: repeat(4, 1fr);
+      background: linear-gradient(180deg, rgba(20, 31, 48, .85), rgba(15, 23, 36, .86));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    .stat {
+      min-height: 94px;
+      padding: 22px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; color: var(--ink); font-size: 24px; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: 11px; }
+
+    .section {
+      padding: 52px 0 64px;
+      border-top: 1px solid rgba(111, 143, 185, .17);
+      scroll-margin-top: 90px;
+    }
+
+    .section-head {
+      display: grid;
+      margin-bottom: 30px;
+      align-items: end;
+      grid-template-columns: 1fr minmax(240px, .6fr);
+      gap: 24px;
+    }
+
+    .section-number {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      color: #edf4ff;
+      font-size: clamp(29px, 4vw, 43px);
+      font-weight: 720;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+
+    .section-head p {
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 172px;
+      padding: 19px 17px;
+      background: linear-gradient(155deg, rgba(20, 31, 48, .96), rgba(14, 21, 33, .94));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .stage:not(:last-child)::after {
+      position: absolute;
+      z-index: 2;
+      top: 27px;
+      right: -12px;
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      color: var(--cyan);
+      background: var(--night);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      content: "›";
+      font-size: 17px;
+    }
+
+    .stage-index {
+      display: block;
+      margin-bottom: 22px;
+      color: var(--blue);
+      font: 700 11px Consolas, monospace;
+    }
+
+    .stage h3 { margin-bottom: 8px; color: var(--ink); font-size: 15px; }
+    .stage p { margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+
+    .callout {
+      display: flex;
+      margin-top: 20px;
+      padding: 18px 20px;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(98, 224, 220, .065);
+      border: 1px solid rgba(98, 224, 220, .22);
+      border-radius: 15px;
+    }
+
+    .callout-icon {
+      display: grid;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      color: var(--cyan);
+      background: rgba(98, 224, 220, .12);
+      border-radius: 9px;
+      font-weight: 800;
+    }
+
+    .callout p { margin: 0; color: #bdcddd; font-size: 12px; }
+    .callout strong { color: #e7fbff; }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .mode-card {
+      min-height: 185px;
+      padding: 21px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+
+    .mode-card.featured {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(92, 178, 225, .13), transparent 12rem),
+        var(--panel);
+      border-color: rgba(102, 185, 255, .42);
+    }
+
+    .mode-top {
+      display: flex;
+      margin-bottom: 15px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-label { color: var(--ink); font-size: 16px; font-weight: 750; }
+
+    .mode-badge {
+      padding: 4px 8px;
+      color: var(--blue);
+      background: rgba(102, 185, 255, .1);
+      border: 1px solid rgba(102, 185, 255, .2);
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .mode-card p { margin-bottom: 11px; color: var(--muted); font-size: 12px; }
+    .mode-card .mode-foot { margin-bottom: 0; color: var(--faint); font-size: 10px; }
+
+    .dimension-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .dimension {
+      min-height: 112px;
+      padding: 16px;
+      background: rgba(17, 26, 40, .78);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .dimension .dim-icon { display: block; margin-bottom: 12px; font-size: 17px; }
+    .dimension strong { display: block; margin-bottom: 3px; color: #dce8f8; font-size: 12px; }
+    .dimension span { display: block; color: var(--faint); font-size: 10px; line-height: 1.45; }
+    .c-blue { color: var(--blue); }
+    .c-cyan { color: var(--cyan); }
+    .c-amber { color: var(--amber); }
+    .c-violet { color: var(--violet); }
+    .c-green { color: var(--green); }
+    .c-red { color: var(--red); }
+
+    .analysis-stack {
+      display: grid;
+      margin-top: 19px;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .stack-card {
+      padding: 22px;
+      background: linear-gradient(135deg, rgba(17, 26, 40, .95), rgba(13, 19, 30, .95));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .stack-card h3 { margin-bottom: 8px; color: var(--ink); font-size: 15px; }
+    .stack-card p { margin-bottom: 0; color: var(--muted); font-size: 12px; }
+
+    .pack-list {
+      display: flex;
+      margin-top: 13px;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pack {
+      padding: 5px 8px;
+      color: #c3d0e0;
+      background: #101b2a;
+      border: 1px solid #2a3a50;
+      border-radius: 7px;
+      font-size: 9px;
+    }
+
+    .workspace {
+      display: grid;
+      overflow: hidden;
+      grid-template-columns: 200px 1fr;
+      background: #0c121d;
+      border: 1px solid #2e3b50;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .workspace-side {
+      padding: 19px 13px;
+      background: #0a1019;
+      border-right: 1px solid #253247;
+    }
+
+    .workspace-logo {
+      display: flex;
+      margin-bottom: 24px;
+      align-items: center;
+      gap: 8px;
+      color: #dfeafa;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .workspace-logo b {
+      display: grid;
+      width: 23px;
+      height: 23px;
+      place-items: center;
+      color: #06121c;
+      background: var(--cyan);
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    .workspace-tab {
+      display: flex;
+      margin: 5px 0;
+      padding: 9px 10px;
+      align-items: center;
+      gap: 9px;
+      color: #8190a7;
+      border-radius: 8px;
+      font-size: 10px;
+    }
+
+    .workspace-tab.active {
+      color: #d9faff;
+      background: rgba(98, 224, 220, .1);
+      box-shadow: inset 2px 0 var(--cyan);
+    }
+
+    .workspace-tab span { font-size: 13px; }
+
+    .workspace-body { padding: 21px; }
+
+    .mock-toolbar {
+      display: flex;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mock-title { color: #e2eaf5; font-size: 14px; font-weight: 750; }
+    .mock-pill { padding: 5px 8px; color: #91a1b7; background: #131e2d; border: 1px solid #27374c; border-radius: 6px; font-size: 9px; }
+
+    .mock-metrics {
+      display: grid;
+      margin-bottom: 15px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .mock-metric {
+      padding: 12px;
+      background: #111b29;
+      border: 1px solid #25364b;
+      border-radius: 10px;
+    }
+
+    .mock-metric span { display: block; color: #8090a7; font-size: 8px; text-transform: uppercase; }
+    .mock-metric strong { display: block; margin-top: 5px; color: #eaf3ff; font-size: 19px; }
+    .mock-metric.risk strong { color: var(--amber); }
+    .mock-metric.cache strong { color: var(--cyan); }
+
+    .mock-grid {
+      overflow: hidden;
+      background: #0e1723;
+      border: 1px solid #26364a;
+      border-radius: 10px;
+    }
+
+    .mock-row {
+      display: grid;
+      padding: 9px 11px;
+      align-items: center;
+      grid-template-columns: 92px 1fr 62px;
+      gap: 10px;
+      border-bottom: 1px solid rgba(38, 54, 74, .75);
+      color: #aab9ca;
+      font: 9px Consolas, "Courier New", monospace;
+    }
+
+    .mock-row:last-child { border-bottom: 0; }
+    .sev { font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+    .sev.critical { color: var(--red); }
+    .sev.high { color: #ff9a76; }
+    .sev.medium { color: var(--amber); }
+    .sev.warning { color: var(--blue); }
+    .sev.low { color: var(--green); }
+    .mock-line { color: #73839b; text-align: right; }
+
+    .workspace-note {
+      margin: 13px 0 0;
+      color: #7f8ea3;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .control-grid {
+      display: grid;
+      margin-top: 24px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .control-card {
+      padding: 19px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+
+    .control-card .control-index {
+      display: inline-grid;
+      width: 27px;
+      height: 27px;
+      margin-bottom: 13px;
+      place-items: center;
+      color: var(--cyan);
+      background: rgba(98, 224, 220, .09);
+      border: 1px solid rgba(98, 224, 220, .22);
+      border-radius: 8px;
+      font: 700 10px Consolas, monospace;
+    }
+
+    .control-card h3 { margin-bottom: 7px; color: var(--ink); font-size: 13px; }
+    .control-card p { margin-bottom: 0; color: var(--muted); font-size: 11px; }
+
+    .severity-row {
+      display: flex;
+      margin-top: 22px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .severity {
+      display: inline-flex;
+      padding: 7px 10px;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, .025);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #c8d3e2;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .severity i { width: 7px; height: 7px; background: currentColor; border-radius: 50%; }
+
+    .repair-layout {
+      display: grid;
+      align-items: start;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+    }
+
+    .repair-steps {
+      display: grid;
+      gap: 9px;
+    }
+
+    .repair-step {
+      display: grid;
+      padding: 15px;
+      align-items: start;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+
+    .repair-step .num {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      color: var(--blue);
+      background: rgba(102, 185, 255, .1);
+      border-radius: 9px;
+      font: 700 11px Consolas, monospace;
+    }
+
+    .repair-step h3 { margin-bottom: 3px; color: var(--ink); font-size: 12px; }
+    .repair-step p { margin-bottom: 0; color: var(--muted); font-size: 10px; }
+
+    .guard-panel {
+      padding: 23px;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(96, 217, 161, .11), transparent 13rem),
+        #101a26;
+      border: 1px solid rgba(96, 217, 161, .27);
+      border-radius: 17px;
+    }
+
+    .guard-panel h3 { margin-bottom: 16px; color: #e3fff2; font-size: 17px; }
+
+    .guard-list {
+      display: grid;
+      margin: 0;
+      padding: 0;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .guard-list li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 9px;
+      color: #afc0cf;
+      font-size: 11px;
+    }
+
+    .guard-list li::before {
+      display: grid;
+      width: 17px;
+      height: 17px;
+      place-items: center;
+      color: var(--green);
+      background: rgba(96, 217, 161, .1);
+      border-radius: 50%;
+      content: "✓";
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .risk-note {
+      margin-top: 15px;
+      padding-top: 14px;
+      color: #9cacbd;
+      border-top: 1px solid rgba(135, 174, 166, .2);
+      font-size: 10px;
+    }
+
+    .utility-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .utility {
+      min-height: 195px;
+      padding: 21px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .utility-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 15px;
+      place-items: center;
+      background: rgba(166, 138, 255, .1);
+      border: 1px solid rgba(166, 138, 255, .19);
+      border-radius: 11px;
+      color: var(--violet);
+      font-size: 18px;
+    }
+
+    .utility h3 { margin-bottom: 8px; color: var(--ink); font-size: 14px; }
+    .utility p { margin-bottom: 0; color: var(--muted); font-size: 11px; }
+
+    .format-list {
+      display: grid;
+      margin-top: 19px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .format {
+      padding: 12px 8px;
+      color: #d4e1f1;
+      background: linear-gradient(180deg, #152236, #101826);
+      border: 1px solid #2c3c54;
+      border-radius: 10px;
+      font: 800 10px Consolas, monospace;
+      text-align: center;
+    }
+
+    .format small {
+      display: block;
+      margin-top: 4px;
+      color: var(--faint);
+      font: 9px "Segoe UI", Arial, sans-serif;
+    }
+
+    .terminal {
+      overflow: hidden;
+      background: #080e16;
+      border: 1px solid #26364b;
+      border-radius: 15px;
+    }
+
+    .terminal-top {
+      display: flex;
+      padding: 11px 15px;
+      align-items: center;
+      gap: 6px;
+      background: #111b29;
+      border-bottom: 1px solid #26364b;
+    }
+
+    .terminal-top i { width: 7px; height: 7px; background: #4b5c72; border-radius: 50%; }
+    .terminal-top span { margin-left: 8px; color: #8493a8; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+
+    pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+      color: #c3d2e5;
+      font: 11px/1.8 Consolas, "Courier New", monospace;
+      white-space: pre-wrap;
+    }
+
+    code { color: #a6e8df; font-family: Consolas, "Courier New", monospace; }
+    .code-blue { color: #85beff; }
+    .code-amber { color: #ffc97e; }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .security-card {
+      padding: 20px;
+      background: #101824;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+
+    .security-card h3 { margin-bottom: 7px; color: #e5edf8; font-size: 13px; }
+    .security-card p { margin: 0; color: var(--muted); font-size: 11px; }
+
+    .requirements {
+      display: grid;
+      margin-top: 17px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .requirement {
+      padding: 14px;
+      background: rgba(255, 255, 255, .025);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+
+    .requirement strong { display: block; margin-bottom: 4px; color: var(--cyan); font-size: 11px; }
+    .requirement span { display: block; color: var(--muted); font-size: 10px; }
+
+    .quick-start {
+      display: grid;
+      margin-top: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .quick-step {
+      padding: 16px;
+      background: #121b29;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+
+    .quick-step .qnum { color: var(--cyan); font: 700 10px Consolas, monospace; }
+    .quick-step strong { display: block; margin: 7px 0 4px; color: var(--ink); font-size: 11px; }
+    .quick-step span { display: block; color: var(--muted); font-size: 10px; }
+
+    .closing {
+      position: relative;
+      margin: 54px 0 28px;
+      padding: 33px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(98, 224, 220, .16), transparent 14rem),
+        linear-gradient(120deg, #132237, #101326);
+      border: 1px solid rgba(106, 170, 212, .25);
+      border-radius: 20px;
+    }
+
+    .closing h2 { margin-bottom: 9px; font-size: 26px; }
+    .closing p { max-width: 720px; margin-bottom: 0; color: #adbed2; font-size: 12px; }
+
+    .footer {
+      display: flex;
+      padding: 20px 0 34px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--faint);
+      border-top: 1px solid rgba(111, 143, 185, .17);
+      font-size: 10px;
+    }
+
+    .footer strong { color: #aab8ca; font-weight: 650; }
+
+    @media (max-width: 900px) {
+      .topnav { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { min-height: 260px; }
+      .hero-art .orbit { transform: rotate(-24deg) scaleY(.68) scale(.8); }
+      .hero-art .orbit-two { transform: rotate(38deg) scaleY(.68) scale(.8); }
+      .hero-art .orbit-three { transform: rotate(65deg) scaleY(.72) scale(.8); }
+      .section-head { grid-template-columns: 1fr; gap: 12px; }
+      .pipeline { grid-template-columns: repeat(2, 1fr); }
+      .stage:last-child { grid-column: span 2; }
+      .stage:not(:last-child)::after { display: none; }
+      .dimension-grid { grid-template-columns: repeat(2, 1fr); }
+      .control-grid, .utility-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner, .wrap { width: min(100% - 28px, var(--content)); }
+      .topbar-inner { min-height: 64px; }
+      .brand-sub { display: none; }
+      .brand-name { font-size: 10px; }
+      .print-button { min-height: 36px; padding: 0 11px; font-size: 10px; }
+      .hero { min-height: 0; margin-top: 18px; padding: 32px 24px; border-radius: 22px; }
+      h1 { font-size: 48px; }
+      .hero-lede { font-size: 14px; }
+      .hero-art { min-height: 215px; }
+      .stat-strip { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .stat { min-height: 78px; padding: 16px; }
+      .stat strong { font-size: 20px; }
+      .section { padding: 38px 0 42px; }
+      .mode-grid, .analysis-stack, .repair-layout, .security-grid { grid-template-columns: 1fr; }
+      .control-grid, .utility-grid { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: 1fr; }
+      .stage:last-child { grid-column: auto; }
+      .dimension-grid { grid-template-columns: repeat(2, 1fr); }
+      .workspace { grid-template-columns: 1fr; }
+      .workspace-side { display: flex; padding: 10px; align-items: center; gap: 6px; overflow-x: auto; border-right: 0; border-bottom: 1px solid #253247; }
+      .workspace-logo { margin: 0 9px 0 0; white-space: nowrap; }
+      .workspace-tab { margin: 0; padding: 8px; white-space: nowrap; }
+      .workspace-tab span { display: none; }
+      .workspace-body { padding: 13px; }
+      .mock-metrics { grid-template-columns: repeat(2, 1fr); }
+      .mock-row { grid-template-columns: 65px 1fr 36px; gap: 6px; font-size: 8px; }
+      .format-list { grid-template-columns: repeat(3, 1fr); }
+      .requirements, .quick-start { grid-template-columns: repeat(2, 1fr); }
+      .hero-meta { flex-wrap: wrap; }
+      .footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    @page {
+      size: letter;
+      margin: .62in .62in .68in;
+    }
+
+    @media print {
+      :root {
+        color-scheme: light;
+        --ink: #182336;
+        --muted: #536176;
+        --faint: #637084;
+        --night: #fff;
+        --panel: #f4f7fb;
+        --panel-2: #eef3f8;
+        --line: #d7e0eb;
+        --paper: #fff;
+        --paper-ink: #172235;
+        --shadow: none;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        color: #182336;
+        background: #fff !important;
+        font-size: 10pt;
+      }
+
+      .topbar, .skip-link, .print-button { display: none !important; }
+      .wrap { width: 100%; }
+      .hero {
+        min-height: 0;
+        margin: 0 0 22px;
+        padding: 36px;
+        background: #111c2c !important;
+        border-radius: 16px;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      h1 { font-size: 43pt; }
+      .hero-lede { font-size: 11pt; }
+      .hero-art { min-height: 240px; }
+      .stat-strip { margin-bottom: 27px; background: #f3f6fa !important; }
+      .stat { min-height: 70px; padding: 14px 17px; }
+      .stat strong { color: #1b2a3f; }
+      .stat span { color: #536176; }
+      .section { padding: 26px 0 31px; border-top-color: #d6e0ea; }
+      .section-head { margin-bottom: 18px; }
+      h2 { color: #14233a; font-size: 25pt; }
+      h3 { color: #1b2a3f !important; }
+      p, .section-head p { color: #4e5e73; }
+      .stage, .mode-card, .dimension, .stack-card, .control-card, .utility, .security-card,
+      .repair-step, .quick-step, .requirement {
+        background: #f4f7fa !important;
+        border-color: #d3dde8;
+        break-inside: avoid;
+      }
+
+      .stage p, .mode-card p, .mode-card .mode-foot, .dimension span, .stack-card p,
+      .control-card p, .utility p, .security-card p, .repair-step p, .quick-step span,
+      .requirement span { color: #536176; }
+
+      .stage h3, .mode-label, .dimension strong, .stack-card h3, .control-card h3,
+      .utility h3, .security-card h3, .repair-step h3, .quick-step strong { color: #1b2a3f; }
+
+      .mode-card.featured { background: #f1f7fc !important; }
+      .callout { background: #edfafa !important; border-color: #b5dfdf; }
+      .callout p { color: #33495b; }
+      .callout strong { color: #152c3a; }
+      .workspace { background: #111824; box-shadow: none; break-inside: avoid; }
+      .workspace-side { background: #0a1019; }
+      .workspace-body { background: #0c121d; }
+      .format { background: #eef3f8 !important; color: #20324b; }
+      .format small { color: #66748a; }
+      .terminal { background: #08101b; break-inside: avoid; }
+      pre { color: #d1dceb; font-size: 8pt; }
+      .closing { background: #142238 !important; break-inside: avoid; }
+      .footer { color: #59697f; border-top-color: #d6e0ea; }
+      .section, .mode-card, .dimension, .utility, .security-card, .repair-step { break-inside: avoid; }
+      .section-head, .pipeline, .mode-grid, .dimension-grid, .analysis-stack, .control-grid,
+      .repair-layout, .utility-grid, .security-grid, .requirements, .quick-start { break-inside: avoid; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Black Star Hydra 360 home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>
+          <span class="brand-name">Black Star Hydra 360</span>
+          <span class="brand-sub">Product & operator guide</span>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Guide sections">
+        <a href="#overview">Overview</a>
+        <a href="#audit">Audit engine</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#repair">Repair</a>
+        <a href="#tools">Tools & reports</a>
+      </nav>
+      <button class="print-button" type="button" onclick="window.print()" aria-label="Print or save this guide as a PDF">
+        <span aria-hidden="true">▤</span> Export PDF
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="top" class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="eyebrow">Software assurance · operator guide</div>
+        <h1 id="title">See the whole codebase.<span>Change it with evidence.</span></h1>
+        <p class="hero-lede">
+          Black Star Hydra 360 Pro Audit is a Windows desktop workbench for inspecting .NET code,
+          reviewing risk, applying supported repairs, and verifying what changed.
+        </p>
+        <div class="hero-tags" aria-label="Product capabilities">
+          <span class="tag">C# / .NET analysis</span>
+          <span class="tag">Deterministic gates</span>
+          <span class="tag">Guarded remediation</span>
+          <span class="tag">File-level visibility</span>
+        </div>
+        <div class="hero-meta">
+          <strong>Version 2.0</strong><span class="meta-dot">◆</span>
+          <span>Windows Forms desktop application</span><span class="meta-dot">◆</span>
+          <span>Built for reviewable engineering workflows</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract Hydra star and orbit illustration" role="img">
+        <div class="orbit orbit-two"></div>
+        <div class="orbit"></div>
+        <div class="orbit orbit-three"></div>
+        <span class="orb-dot d1"></span>
+        <span class="orb-dot d2"></span>
+        <span class="orb-dot d3"></span>
+        <div class="star-core"><span>✦</span></div>
+        <div class="hero-caption">Audit · Verify · Repair · Trace</div>
+      </div>
+    </section>
+
+    <div class="stat-strip" aria-label="At a glance">
+      <div class="stat"><strong>6</strong><span>Selectable audit modes</span></div>
+      <div class="stat"><strong>5</strong><span>Standard report formats</span></div>
+      <div class="stat"><strong>4</strong><span>Primary desktop work areas</span></div>
+      <div class="stat"><strong>1</strong><span>Evidence-backed workflow</span></div>
+    </div>
+
+    <section id="overview" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-number">01 / Platform overview</span>
+          <h2>One workflow, from discovery to decision.</h2>
+        </div>
+        <p>Hydra combines fast pattern scanning, compiler-aware analysis, specialist checks, gates, and review controls in one desktop interface.</p>
+      </div>
+
+      <div class="pipeline" aria-label="Five-stage audit pipeline">
+        <article class="stage">
+          <span class="stage-index">PHASE 01</span>
+          <h3>Scope & context</h3>
+          <p>Identify the target, project shape, and risk signals before choosing the audit depth.</p>
+        </article>
+        <article class="stage">
+          <span class="stage-index">PHASE 02</span>
+          <h3>Deterministic gates</h3>
+          <p>Run available build, test, dependency, and security-tool checks. Unavailable is not the same as pass.</p>
+        </article>
+        <article class="stage">
+          <span class="stage-index">PHASE 03</span>
+          <h3>Scout & specialists</h3>
+          <p>Scan patterns and syntax trees; run domain checks and available external analyzers.</p>
+        </article>
+        <article class="stage">
+          <span class="stage-index">PHASE 04</span>
+          <h3>Adversarial verification</h3>
+          <p>Normalize and verify candidate findings; low-confidence candidates can be discarded.</p>
+        </article>
+        <article class="stage">
+          <span class="stage-index">PHASE 05</span>
+          <h3>Verdict & report</h3>
+          <p>Present severity, gate status, scope reconciliation, file-level evidence, and export options.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon" aria-hidden="true">i</span>
+        <p><strong>How to read results:</strong> findings are diagnostics and heuristics, not proof of a defect or a promise that an automatic change is safe. Review the evidence and gate status before making a decision.</p>
+      </div>
+    </section>
+
+    <section id="audit" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-number">02 / Audit engine</span>
+          <h2>Choose depth to match the question.</h2>
+        </div>
+        <p>Fast scans optimize for triage. Deep scans add semantic, cross-file, gate, and adversarial passes.</p>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card">
+          <div class="mode-top"><span class="mode-label">Fast</span><span class="mode-badge">Quick scan</span></div>
+          <p>Grep-only pattern scan for a rapid pass over recognizable risk and quality patterns.</p>
+          <p class="mode-foot">Skips semantic analyzer phases.</p>
+        </article>
+        <article class="mode-card">
+          <div class="mode-top"><span class="mode-label">Secrets</span><span class="mode-badge">Credential focus</span></div>
+          <p>Combines pattern and Roslyn checks focused on hard-coded credentials and secret-like assignments.</p>
+          <p class="mode-foot">Candidates require classification; rotate confirmed credentials.</p>
+        </article>
+        <article class="mode-card">
+          <div class="mode-top"><span class="mode-label">Security</span><span class="mode-badge">Risk review</span></div>
+          <p>Focuses on security and vulnerability-oriented checks, including configured security gates.</p>
+          <p class="mode-foot">Tool availability affects gate results.</p>
+        </article>
+        <article class="mode-card featured">
+          <div class="mode-top"><span class="mode-label">Full</span><span class="mode-badge">Recommended baseline</span></div>
+          <p>Runs the full configured audit: security, quality, memory/performance, specialist, Roslyn, and external analyzer checks.</p>
+          <p class="mode-foot">Best starting point for a comprehensive review.</p>
+        </article>
+        <article class="mode-card">
+          <div class="mode-top"><span class="mode-label">Remediation</span><span class="mode-badge">Repair workflow</span></div>
+          <p>Runs full analysis with the guarded remediation workflow available.</p>
+          <p class="mode-foot">Only explicitly permitted transforms are automatic.</p>
+        </article>
+        <article class="mode-card">
+          <div class="mode-top"><span class="mode-label">Deep</span><span class="mode-badge">Multi-pass</span></div>
+          <p>Exhaustive semantic and cross-file review with deterministic gates and adversarial verification.</p>
+          <p class="mode-foot">Use for high-risk changes and broad repository reviews.</p>
+        </article>
+      </div>
+
+      <div style="height:34px"></div>
+      <div class="section-head">
+        <div>
+          <span class="section-number">Analysis coverage</span>
+          <h2>Multiple lenses. One normalized result set.</h2>
+        </div>
+        <p>Hydra combines complementary analyzers. The available rules depend on the target, configuration, and analyzer packs loaded on the machine.</p>
+      </div>
+
+      <div class="dimension-grid">
+        <div class="dimension"><span class="dim-icon c-red">◆</span><strong>Security</strong><span>Credential candidates, risky APIs, SQL/process patterns, and security-focused checks.</span></div>
+        <div class="dimension"><span class="dim-icon c-green">◇</span><strong>Correctness</strong><span>Syntax, nullable context, resource use, and error-prone code patterns.</span></div>
+        <div class="dimension"><span class="dim-icon c-blue">⌘</span><strong>Symbols & compiler</strong><span>Roslyn syntax/symbol analysis and compiler/analyzer guardrails.</span></div>
+        <div class="dimension"><span class="dim-icon c-amber">↗</span><strong>Performance</strong><span>Source-level memory, allocation, async, and performance heuristics.</span></div>
+        <div class="dimension"><span class="dim-icon c-violet">▦</span><strong>Maintainability</strong><span>Complexity, constants, code shape, and modernization opportunities.</span></div>
+        <div class="dimension"><span class="dim-icon c-cyan">⌂</span><strong>Architecture</strong><span>Layering, dependency direction, cycles, and project structure.</span></div>
+        <div class="dimension"><span class="dim-icon c-blue">✓</span><strong>Tests & operations</strong><span>Test-focused checks and repository/configuration operability findings.</span></div>
+        <div class="dimension"><span class="dim-icon c-amber">¶</span><strong>Documentation</strong><span>Public API and project-level documentation checks.</span></div>
+      </div>
+
+      <div class="analysis-stack">
+        <article class="stack-card">
+          <h3>Built-in analysis</h3>
+          <p>GrepAuditor scans rule-based text patterns. RoslynAuditor evaluates C# syntax and symbols. Specialist auditors add source-level checks for correctness, security, performance/memory, maintainability, architecture, testing, operations, and documentation.</p>
+        </article>
+        <article class="stack-card">
+          <h3>External analyzer ecosystem</h3>
+          <p>Hydra can synchronize available Roslyn analyzer packages and load their rules into the audit pipeline. Coverage can change with package versions, connectivity, and successful analyzer loading.</p>
+          <div class="pack-list" aria-label="Example analyzer packages">
+            <span class="pack">Roslynator</span><span class="pack">.NET Analyzers</span><span class="pack">SonarAnalyzer</span><span class="pack">StyleCop</span><span class="pack">AsyncFixer</span><span class="pack">Meziantou</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon" aria-hidden="true">!</span>
+        <p><strong>Gate discipline:</strong> an undecided or unavailable ground-truth check cannot be reported as a pass. Review the build/test and security-tool gate results alongside the findings.</p>
+      </div>
+    </section>
+
+    <section id="workspace" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-number">03 / Desktop workspace</span>
+          <h2>Four work areas. Clear operator controls.</h2>
+        </div>
+        <p>The resizable Windows Forms interface keeps scan setup, review, remediation, project tools, and activity visible without hiding the evidence.</p>
+      </div>
+
+      <div class="workspace" role="img" aria-label="Illustrative Hydra audit dashboard, not a screenshot">
+        <aside class="workspace-side">
+          <div class="workspace-logo"><b>✦</b> HYDRA 360</div>
+          <div class="workspace-tab active"><span>◎</span> Audit</div>
+          <div class="workspace-tab"><span>⟲</span> Repair & Rollback</div>
+          <div class="workspace-tab"><span>⌘</span> Refactor</div>
+          <div class="workspace-tab"><span>≋</span> Activity</div>
+        </aside>
+        <div class="workspace-body">
+          <div class="mock-toolbar">
+            <div class="mock-title">Audit Overview</div>
+            <div class="mock-pill">Full mode · project scope</div>
+          </div>
+          <div class="mock-metrics">
+            <div class="mock-metric"><span>Findings</span><strong>2,418</strong></div>
+            <div class="mock-metric risk"><span>Risk index</span><strong>Elevated</strong></div>
+            <div class="mock-metric"><span>Files</span><strong>86</strong></div>
+            <div class="mock-metric cache"><span>Cache</span><strong>Warm</strong></div>
+          </div>
+          <div class="mock-grid">
+            <div class="mock-row"><span class="sev critical">CRITICAL</span><span>Possible hard-coded credential candidate</span><span class="mock-line">L:142</span></div>
+            <div class="mock-row"><span class="sev high">HIGH</span><span>Potential unsafe process invocation pattern</span><span class="mock-line">L:88</span></div>
+            <div class="mock-row"><span class="sev medium">MEDIUM</span><span>Resource ownership requires review</span><span class="mock-line">L:207</span></div>
+            <div class="mock-row"><span class="sev warning">WARNING</span><span>Style or maintainability analyzer diagnostic</span><span class="mock-line">L:64</span></div>
+            <div class="mock-row"><span class="sev low">LOW</span><span>Documentation metadata may be incomplete</span><span class="mock-line">L:31</span></div>
+          </div>
+          <p class="workspace-note">Illustrative interface concept — not a live audit result or application screenshot</p>
+        </div>
+      </div>
+
+      <div class="control-grid">
+        <article class="control-card">
+          <span class="control-index">A1</span>
+          <h3>Audit setup</h3>
+          <p>Select a folder or a single <code>.cs</code> file, choose a mode, then run or cancel the scan. Online rule synchronization is available; local rules remain usable if synchronization fails.</p>
+        </article>
+        <article class="control-card">
+          <span class="control-index">A2</span>
+          <h3>Finding review</h3>
+          <p>Use the findings grid and double-click a row to preview a supported change. View a per-file severity graph and inspect active/suppressed counts.</p>
+        </article>
+        <article class="control-card">
+          <span class="control-index">A3</span>
+          <h3>Live status</h3>
+          <p>Progress and the Activity console show current phases, messages, warnings, and errors. Long-running scans and repairs can be cancelled.</p>
+        </article>
+      </div>
+
+      <div class="severity-row" aria-label="Severity levels">
+        <span class="severity" style="color:var(--red)"><i></i> Critical</span>
+        <span class="severity" style="color:#ff9a76"><i></i> High</span>
+        <span class="severity" style="color:var(--amber)"><i></i> Medium</span>
+        <span class="severity" style="color:var(--blue)"><i></i> Warning</span>
+        <span class="severity" style="color:var(--green)"><i></i> Low</span>
+        <span class="severity" style="color:#a7b3c3"><i></i> Info</span>
+      </div>
+    </section>
+
+    <section id="repair" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-number">04 / Repair & recovery</span>
+          <h2>Repairs are gated, measured, and reversible.</h2>
+        </div>
+        <p>Hydra does not promise a safe fix for every diagnostic. It applies supported transforms, verifies edits, and records unresolved items.</p>
+      </div>
+
+      <div class="repair-layout">
+        <div class="repair-steps">
+          <article class="repair-step">
+            <span class="num">01</span>
+            <div><h3>Review first</h3><p>Run an audit and inspect findings. Double-click supported findings to preview a side-by-side diff.</p></div>
+          </article>
+          <article class="repair-step">
+            <span class="num">02</span>
+            <div><h3>Choose repair scope</h3><p>Use Fix All for eligible findings or Fix Selected for the reviewed selection. An optional output directory keeps originals untouched.</p></div>
+          </article>
+          <article class="repair-step">
+            <span class="num">03</span>
+            <div><h3>Apply approved transforms</h3><p>Fail-closed policy allows only explicitly mapped low-risk automatic repairs. Semantic or unmapped rules remain manual.</p></div>
+          </article>
+          <article class="repair-step">
+            <span class="num">04</span>
+            <div><h3>Verify and roll back</h3><p>Syntax/source checks and post-repair build verification detect regressions. Broken modified files are rolled back; outcomes are logged.</p></div>
+          </article>
+          <article class="repair-step">
+            <span class="num">05</span>
+            <div><h3>Preserve evidence</h3><p>Repair reports record applied, verified, unresolved, unavailable, and rolled-back corrections separately. Export a Git diff patch for review.</p></div>
+          </article>
+        </div>
+
+        <aside class="guard-panel">
+          <h3>Built-in guardrails</h3>
+          <ul class="guard-list">
+            <li><span>Backups are made before in-place source changes.</span></li>
+            <li><span>Existing compiler diagnostics are compared against the baseline.</span></li>
+            <li><span>New syntax errors, unfinished-work markers, and failed verification can reject a repair.</span></li>
+            <li><span>Build failure triggers file-level rollback; custom-output runs verify in a shadow project.</span></li>
+            <li><span>Only explicit policy mappings can authorize automatic repair.</span></li>
+            <li><span>Replay validates hashes and writes to a new output directory; it does not overwrite the baseline snapshot.</span></li>
+          </ul>
+          <p class="risk-note"><strong>Important:</strong> a finding marked fixable is not a guarantee of behavioral correctness. Read the diff and run the project's own tests before shipping.</p>
+        </aside>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon" aria-hidden="true">↩</span>
+        <p><strong>Recovery controls:</strong> Rollback All restores files from the current repair session. The repair workflow also supports restoring a selected file and exporting a unified Git diff patch.</p>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-number">05 / Project tools & reporting</span>
+          <h2>Go beyond the finding list.</h2>
+        </div>
+        <p>Use project-aware utilities to visualize dependency direction, preview structural changes, and create reports for people and tooling.</p>
+      </div>
+
+      <div class="utility-grid">
+        <article class="utility">
+          <div class="utility-icon" aria-hidden="true">⌘</div>
+          <h3>Architecture refactor</h3>
+          <p>Run the configured Clean Architecture migration for C# MVVM project structure, with progress and a Dry Run (WhatIf) preview before applying changes.</p>
+        </article>
+        <article class="utility">
+          <div class="utility-icon" aria-hidden="true">⌘</div>
+          <h3>Dependency & cycle graph</h3>
+          <p>Visualize namespace dependencies and surface cycles so project coupling can be reviewed before a refactor.</p>
+        </article>
+        <article class="utility">
+          <div class="utility-icon" aria-hidden="true">⚙</div>
+          <h3>Project harmonizer</h3>
+          <p>Preview or apply supported <code>.csproj</code> and <code>.editorconfig</code> updates, including nullable, implicit usings, language version, and style settings.</p>
+        </article>
+      </div>
+
+      <div class="section-head" style="margin-top:42px">
+        <div>
+          <span class="section-number">Export formats</span>
+          <h2>Reports for operators and pipelines.</h2>
+        </div>
+        <p>Choose an output format from the Audit workspace after a result is available. Reports can include finding detail, severity, suppression evidence, and file-ledger data.</p>
+      </div>
+
+      <div class="format-list" aria-label="Report formats">
+        <div class="format">TXT<small>Readable summary</small></div>
+        <div class="format">JSON<small>Structured data</small></div>
+        <div class="format">HTML<small>Shareable report</small></div>
+        <div class="format">CSV<small>Spreadsheet</small></div>
+        <div class="format">SARIF<small>CI / code scanning</small></div>
+        <div class="format">MD / SKILL<small>Docs / agent spec</small></div>
+      </div>
+
+      <div class="analysis-stack">
+        <article class="stack-card">
+          <h3>File ledger & severity graphs</h3>
+          <p>Structured reports can include one row per evaluated file with a content hash, finding counts, disposition, and build/verification status where applicable. Per-file graphs separate severity counts and active/suppressed findings.</p>
+        </article>
+        <article class="stack-card">
+          <h3>Audited-file cache</h3>
+          <p>Unchanged files can reuse persisted Grep and Roslyn results keyed by source content and analyzer options. Content changes invalidate the entry—even if size and timestamp are unchanged.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="cli" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-number">06 / Command line</span>
+          <h2>Automate repeatable operations.</h2>
+        </div>
+        <p>The headless CLI exposes full audit, repair, harmonization, invariant, and replay workflows for scripting or CI use.</p>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-top"><i></i><i></i><i></i><span>PowerShell · Hydra CLI</span></div>
+        <pre><span class="code-blue"># Build the Windows desktop application</span>
+dotnet restore BlackStarHydra360.csproj
+dotnet build BlackStarHydra360.csproj -c Release
+
+<span class="code-blue"># Audit a project and write SARIF</span>
+dotnet .\bin\Release\net8.0-windows\BlackStarHydra360.dll `
+  --audit "C:\src\MyProject" --sarif "C:\reports\audit.sarif.json"
+
+<span class="code-blue"># Audit and apply policy-approved automatic repairs</span>
+dotnet .\bin\Release\net8.0-windows\BlackStarHydra360.dll `
+  --audit "C:\src\MyProject" --fix
+
+<span class="code-blue"># Run built-in correctness invariants</span>
+dotnet .\bin\Release\net8.0-windows\BlackStarHydra360.dll --invariants
+
+<span class="code-blue"># Replay a local action journal into a separate output directory</span>
+dotnet .\bin\Release\net8.0-windows\BlackStarHydra360.dll `
+  --replay "C:\private\repair.actions.jsonl" `
+  --snapshot "C:\baseline" --replay-output "C:\replayed"</pre>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon" aria-hidden="true">›</span>
+        <p><strong>Other CLI options:</strong> <code>--harmonize &lt;directory&gt;</code> applies supported project/editorconfig harmonization. The CLI help lists the complete syntax for audit, fix, report, harmonize, invariants, and replay operations.</p>
+      </div>
+    </section>
+
+    <section id="operations" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-number">07 / Safe operating practice</span>
+          <h2>Keep evidence useful—and private.</h2>
+        </div>
+        <p>Good audit practice is part of the tool: choose a clear scope, preserve reports, and treat sensitive evidence carefully.</p>
+      </div>
+
+      <div class="security-grid">
+        <article class="security-card">
+          <h3>Review before you repair</h3>
+          <p>Start with Full or a mode tailored to the question. Inspect high-severity results, snippets, suggested fixes, and gate outcomes. Use the preview and selected repair when scope is uncertain.</p>
+        </article>
+        <article class="security-card">
+          <h3>Keep sensitive reports local</h3>
+          <p>Findings and previews can contain source excerpts. SARIF, repair reports, and action journals should remain private unless reviewed and sanitized. Journals can include inserted source text.</p>
+        </article>
+        <article class="security-card">
+          <h3>Understand suppressions</h3>
+          <p>Suppression entries require rule, path pattern, justification, owner, and future UTC expiry. Expired or incomplete suppressions fail validation; suppression is not a substitute for fixing a confirmed issue.</p>
+        </article>
+        <article class="security-card">
+          <h3>Interpret external tools correctly</h3>
+          <p>Analyzer and deterministic-gate availability depends on installed packages, connectivity, and local executables. An uncertain or skipped result must not be interpreted as a clean pass.</p>
+        </article>
+      </div>
+
+      <div class="requirements">
+        <div class="requirement"><strong>Run the desktop app</strong><span>Windows with the .NET 8 Windows Desktop Runtime.</span></div>
+        <div class="requirement"><strong>Build the project</strong><span>.NET 11 SDK, per the repository build configuration.</span></div>
+        <div class="requirement"><strong>Rule synchronization</strong><span>Optional internet access; local rules remain available if sync fails.</span></div>
+      </div>
+
+      <div class="section-head" style="margin-top:42px">
+        <div>
+          <span class="section-number">A practical first run</span>
+          <h2>Four steps to a useful review.</h2>
+        </div>
+        <p>Use this repeatable sequence for a new repository or a significant change.</p>
+      </div>
+
+      <div class="quick-start">
+        <div class="quick-step"><span class="qnum">STEP 01</span><strong>Select scope</strong><span>Choose a project folder or one C# file; confirm the target is correct.</span></div>
+        <div class="quick-step"><span class="qnum">STEP 02</span><strong>Run Full</strong><span>Review progress, gates, severities, scope reconciliation, and file graph.</span></div>
+        <div class="quick-step"><span class="qnum">STEP 03</span><strong>Export evidence</strong><span>Save a report in a suitable format; keep sensitive files private.</span></div>
+        <div class="quick-step"><span class="qnum">STEP 04</span><strong>Repair selectively</strong><span>Preview changes, use backups/output mode, verify, then rerun the audit.</span></div>
+      </div>
+
+      <div class="closing">
+        <span class="section-number">The Hydra principle</span>
+        <h2>Make every change explainable.</h2>
+        <p>Hydra is designed to expose code health, support careful remediation, and preserve the evidence behind each decision. Use its results as a disciplined engineering aid—not as a replacement for code review, tests, or security judgment.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span><strong>BLACK STAR HYDRA 360 PRO AUDIT</strong> · Product & operator guide · v2.0</span>
+      <span>Created and engineered by Justin Linwood Ross · Farmington, Maine</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const printButton = document.querySelector(".print-button");
+      if (printButton) {
+        printButton.addEventListener("click", () => window.print());
+      }
+    })();
+  </script>
+</body>
+</html>

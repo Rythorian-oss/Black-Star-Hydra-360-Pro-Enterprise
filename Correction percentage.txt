@@ -1,0 +1,8 @@
+Historical audit snapshot: 5,076 of 5,557 findings were marked fixable (91.3%). This is not a repair success rate. The snapshot reports no repaired findings or repaired-file count, so its repair rate cannot be calculated.
+
+For a repair session, use measured post-repair outcomes:
+
+- Per-correction accuracy = corrections whose target diagnostic is absent on post-repair audit / corrections applied x 100.
+- Actual file correction rate = candidate files where every candidate finding is resolved by post-repair audit / files containing auto-repair candidates x 100.
+
+The 90% target applies to the actual file correction rate. No-op, rejected, unverifiable, and rolled-back candidate files remain in the denominator. Marked-fixable findings are context only, not the denominator. A rollback, persistent diagnostic, or unavailable verifier is not counted as success. Findings are diagnostics and heuristics—not a guarantee of a defect, a safe automatic fix, or a successful build.

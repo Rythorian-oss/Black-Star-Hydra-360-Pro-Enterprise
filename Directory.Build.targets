@@ -1,0 +1,8 @@
+<Project>
+  <Target Name="ValidateHydraControlPlaneFiles" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)policy.json')"
+           Text="The required Hydra repair policy.json is missing." />
+    <Error Condition="!Exists('$(MSBuildThisFileDirectory)suppressions.json')"
+           Text="The required Hydra suppressions.json registry is missing." />
+  </Target>
+</Project>

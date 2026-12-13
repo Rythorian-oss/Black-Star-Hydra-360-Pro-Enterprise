@@ -1,0 +1,101 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ═══════════════════════════════════════════════════════════════════════════
+     BLACK STAR HYDRA 360 — Autonomous Roslyn AST Auditing & Remediation
+     Created & Engineered by Justin Linwood Ross • Farmington, Maine
+
+     Compiler toolset : Microsoft.Net.Compilers.Toolset 5.12.0  (build-time only)
+     Runtime Roslyn   : Microsoft.CodeAnalysis.* 4.11.0         (app-side consumer)
+     Runtime aligned  : Microsoft.Extensions.* 8.0.x            (must match TFM)
+     Unsafe blocks    : required by [LibraryImport] source generator
+    ═══════════════════════════════════════════════════════════════════════════
+  -->
+
+  <PropertyGroup>
+    <!-- ─── Output & Host ───────────────────────────────────────────────── -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Platforms>AnyCPU;x64</Platforms>
+    <AssemblyName>BlackStarHydra360</AssemblyName>
+    <RootNamespace>BlackStarHydra360</RootNamespace>
+
+    <!-- ─── Language & Compiler ─────────────────────────────────────────── -->
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- ─── Versioning ──────────────────────────────────────────────────── -->
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Version>2.0.0</Version>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- ─── Reproducibility ─────────────────────────────────────────────── -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+
+    <!-- ─── Runtime Resilience ──────────────────────────────────────────── -->
+    <RollForward>LatestMinor</RollForward>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
+
+    <!-- ─── Analyzer Discipline ─────────────────────────────────────────── -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <AnalysisMode>Recommended</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+    <ApplicationIcon>Hydra.ico</ApplicationIcon>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Hydra.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="session-state\files\GrepRepairProbe.csproj" />
+    <None Update="policy.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="suppressions.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       COMPILER TOOLSET OVERRIDE — PrivateAssets="all" is MANDATORY.
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Net.Compilers.Toolset" Version="5.12.0" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       RUNTIME ROSLYN API SURFACE — consumed by the auditor's own code.
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.12.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+    <PackageReference Include="Microsoft.Build.Locator" Version="1.11.2" />
+    <PackageReference Include="Microsoft.Build.Framework" Version="18.7.1" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.StringTools" Version="18.7.1" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       RUNTIME-ALIGNED PACKAGES — MUST match the net10.0 TFM major band.
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Primitives" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.16" />
+  </ItemGroup>
+
+</Project>
